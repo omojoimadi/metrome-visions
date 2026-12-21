@@ -1,69 +1,63 @@
-import Image from "next/image";
+import Link from "next/link";
+import About from "./components/about";
+import Footer from "./components/Footer";
+import HearFromYou from "./components/HearFromYou";
+import Hero from "./components/Hero";
+import Intro from "./components/Intro";
+import Portfolio from "./components/Portfolio";
+import Reveal from "./components/Reveal";
+import ServiceRows from "./components/ServiceRows";
+import Shutter from "./components/Shutter";
+import Testimonials from "./components/testimonials";
+import { grotesk } from "./fonts";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <Shutter>
+      <Intro />
+      <main className="overflow-x-clip">
+        <div id="home">
+          <Hero />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div id="about">
+          <About />
         </div>
+        <div id="work">
+          <Portfolio />
+        </div>
+
+        {/* SERVICES teaser */}
+        <section id="services" className="bg-cream px-5 pb-24 text-ink [--bg:#f3ede2] md:px-10 md:pb-32">
+          <div className="mx-auto max-w-[1440px] border-t border-ink/15 pt-20 md:pt-28">
+            <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-ink/60">What we do</p>
+                <h2 className={`${grotesk.className} mt-4 max-w-[900px] text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] md:text-[56px]`}>
+                  From the first message to the final gallery, crafted with patience, honesty and
+                  light.
+                </h2>
+              </div>
+              <Link
+                href="/services"
+                transitionTypes={["shutter"]}
+                className="group flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest"
+              >
+                <span className="link-u">All services &amp; prices</span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/30 transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-cream">
+                  →
+                </span>
+              </Link>
+            </Reveal>
+            <ServiceRows />
+          </div>
+        </section>
+
+        <div id="words">
+          <Testimonials />
+        </div>
+        <HearFromYou />
       </main>
-    </div>
+      <Footer />
+    </Shutter>
   );
 }
