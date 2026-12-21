@@ -78,7 +78,11 @@ export default function Cursor() {
       setHiddenCursor(true);
     };
     const onDown = () => ring.current?.firstElementChild?.classList.add("scale-75");
-    const onUp = () => ring.current?.firstElementChild?.classList.remove("scale-75");
+    const onUp = () => {
+      ring.current?.firstElementChild?.classList.remove("scale-75");
+      // A click can open something (lightbox, menu) under a still mouse: re-check the label.
+      setTimeout(() => relabel(document.elementFromPoint(target.x, target.y)), 80);
+    };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown);

@@ -12,6 +12,7 @@ import { grotesk, marker } from "../fonts";
 export const metadata: Metadata = {
   title: "Contact | Metrome Visions",
   description: "Request a date for your wedding, portrait, event or brand shoot.",
+  openGraph: { title: "Contact | Metrome Visions", description: "Request a date for your wedding, portrait, event or brand shoot.", images: ["/images/photo-1.jpg"] },
 };
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;

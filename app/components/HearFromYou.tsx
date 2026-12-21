@@ -35,7 +35,7 @@ export default function HearFromYou() {
             data-cursor="book"
             className="group mt-8 flex h-40 w-40 items-center justify-center rounded-full bg-ink text-center font-mono text-[11px] uppercase tracking-widest text-cream transition-[transform,background-color] duration-500 hover:scale-105 hover:bg-red md:h-48 md:w-48"
           >
-            Book a
+            Book a{" "}
             <br />
             session →
           </Link>

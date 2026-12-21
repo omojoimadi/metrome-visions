@@ -183,7 +183,7 @@ export default function BookingForm({ initialService }: { initialService?: strin
 
   if (status === "sent") {
     return (
-      <div className="relative overflow-hidden rounded-[4px] border border-line bg-surface p-8 md:p-12" aria-live="polite">
+      <div className="relative overflow-hidden rounded-[4px] border border-line bg-surface p-8 text-cream [color-scheme:dark] md:p-12" aria-live="polite">
         <div className="fade-up relative flex min-h-[460px] flex-col items-center justify-center text-center">
           <Confetti />
           <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden>
@@ -226,7 +226,7 @@ export default function BookingForm({ initialService }: { initialService?: strin
     <form
       onSubmit={submit}
       noValidate
-      className="relative overflow-hidden rounded-[4px] border border-line bg-surface"
+      className="relative overflow-hidden rounded-[4px] border border-line bg-surface text-cream [color-scheme:dark]"
     >
       {/* film-strip progress header */}
       <div className="flex items-stretch border-b border-line">

@@ -10,6 +10,7 @@ import { shots } from "../lib/shots";
 export const metadata: Metadata = {
   title: "Work | Metrome Visions",
   description: "Weddings, portraits, events, commercial and travel work by Metrome Visions.",
+  openGraph: { title: "Work | Metrome Visions", description: "Weddings, portraits, events, commercial and travel work by Metrome Visions.", images: ["/images/photo-1.jpg"] },
 };
 
 export default function WorkPage() {

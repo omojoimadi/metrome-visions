@@ -31,7 +31,7 @@ export default function Home() {
           <div className="mx-auto max-w-[1440px] border-t border-ink/15 pt-20 md:pt-28">
             <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-ink/60">What we do</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-ink/60">SC.02 — What we do</p>
                 <h2 className={`${grotesk.className} mt-4 max-w-[900px] text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] md:text-[56px]`}>
                   From the first message to the final gallery, crafted with patience, honesty and
                   light.

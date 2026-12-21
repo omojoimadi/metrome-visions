@@ -81,7 +81,7 @@ export default function Testimonials() {
         <Reveal variant="focus" className="flex items-end justify-between gap-6">
           <div>
             <p className="mb-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-muted">
-              <span className="h-px w-8 bg-red" /> SC.04 — Kind words
+              <span className="h-px w-8 bg-red" /> SC.03 — Kind words
             </p>
             <h2 className={`${bebas.className} text-[56px] uppercase leading-[0.9] md:text-[96px]`}>
               In their <span className={`${serif.className} normal-case text-red`}>words</span>

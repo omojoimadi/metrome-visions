@@ -78,7 +78,7 @@ export default async function StoryPage({ params }: PageProps<"/work/[slug]">) {
         {/* COVER (framed, not full bleed) */}
         <section className="px-5 pt-8 md:px-10 md:pt-10">
           <div className="story-rise group relative mx-auto aspect-[16/9] max-w-[1440px] overflow-hidden bg-ink" style={delay(240)}>
-            <Image src={shot.src} alt={shot.title} fill priority sizes="100vw" className="kenburns object-cover" />
+            <Image src={shot.src} alt={shot.title} fill priority sizes="100vw" className="kenburns object-cover object-[50%_25%]" />
             <Viewfinder take={`TK.${pad(index + 1)}`} exposure={`${shot.shutter} · ${shot.aperture} · ISO ${shot.iso}`} />
           </div>
         </section>
