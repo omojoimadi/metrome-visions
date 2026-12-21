@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { bebas } from "../fonts";
+import { Arrow } from "./Icon";
 
 /* ---- Contact channels: replace the links and handles with the real ones ---- */
 const EMAIL = "hello@metromevisions.com";
@@ -62,7 +63,7 @@ export default function Channels() {
                   aria-hidden
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-[18px] transition-all duration-500 group-hover:rotate-45 group-hover:border-red group-hover:bg-red group-hover:text-white"
                 >
-                  ↗
+                  <Arrow dir="up-right" />
                 </span>
               )}
             </a>
@@ -75,7 +76,7 @@ export default function Channels() {
                   copied ? "border-[#3ddc84] bg-[#3ddc84] text-ink" : "border-line text-cream hover:border-cream"
                 }`}
               >
-                {copied ? "Copied ✓" : "Copy"}
+                {copied ? "Copied" : "Copy"}
               </button>
             )}
           </li>

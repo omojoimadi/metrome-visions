@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { bebas, serif } from "../fonts";
 import Reveal from "./Reveal";
+import { Arrow } from "./Icon";
 
 const SLIDE_MS = 7000;
 
@@ -166,7 +167,7 @@ export default function Testimonials() {
               aria-label="Previous review"
               className="flex h-12 w-12 items-center justify-center rounded-full border border-line transition-colors hover:border-cream"
             >
-              ←
+              <Arrow dir="left" />
             </button>
             <button
               type="button"
@@ -174,7 +175,7 @@ export default function Testimonials() {
               aria-label="Next review"
               className="flex h-12 w-12 items-center justify-center rounded-full bg-cream text-ink transition-colors hover:bg-white"
             >
-              →
+              <Arrow />
             </button>
           </div>
         </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "./components/Footer";
 import { grotesk, marker } from "./fonts";
+import { Arrow } from "./components/Icon";
 
 export const metadata: Metadata = {
   title: "Frame not found | Metrome Visions",
@@ -44,7 +45,7 @@ export default function NotFound() {
               transitionTypes={["shutter"]}
               className="flex h-12 items-center rounded-full border border-ink/25 px-6 text-[14px] font-bold transition-colors hover:border-ink"
             >
-              See the work →
+              See the work <Arrow />
             </Link>
           </div>
         </div>

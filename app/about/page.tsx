@@ -32,7 +32,7 @@ const FILE = [
   ["Visibility", "[[Nearly invisible.]] It's your day, not ours."],
   ["Contact", "hello@metromevisions.com"],
   ["Engagements", "Let's grab a coffee first. [[We'll bring the questions.]]"],
-  ["Elsewhere", "Instagram ↗ · Behance ↗"],
+  ["Elsewhere", "Instagram · Behance"],
 ];
 
 const WORDS = ["honest", "Timeless", "Candid", "Warm", "Cinematic", "Real"];

@@ -102,7 +102,7 @@ export default function Intro() {
           onClick={skip}
           className="absolute bottom-5 right-5 font-mono text-[11px] uppercase tracking-widest text-[#f3ede2]/70 underline-offset-4 hover:text-white hover:underline md:bottom-8 md:right-8"
         >
-          Skip ↵
+          Skip
         </button>
       </div>
     </div>

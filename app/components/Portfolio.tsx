@@ -8,6 +8,7 @@ import { grotesk, marker } from "../fonts";
 import { toggleLike, useLikes } from "../lib/likes";
 import { exifLine, shots, slugOf } from "../lib/shots";
 import { getStory } from "../lib/stories";
+import { Arrow } from "./Icon";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -97,7 +98,7 @@ export default function Portfolio() {
                   />
                   <Viewfinder take={`TK.${pad(n + 1)}`} exposure={`${s.shutter} · ${s.aperture}`} />
                   <span className="pointer-events-none absolute bottom-4 right-4 flex h-10 translate-y-3 items-center rounded-full bg-cream px-4 text-[12px] font-bold text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 md:bottom-6 md:right-6">
-                    View story →
+                    View story <Arrow />
                   </span>
                 </Link>
 

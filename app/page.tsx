@@ -10,6 +10,7 @@ import ServiceRows from "./components/ServiceRows";
 import Shutter from "./components/Shutter";
 import Testimonials from "./components/testimonials";
 import { grotesk } from "./fonts";
+import { Arrow } from "./components/Icon";
 
 export default function Home() {
   return (
@@ -44,7 +45,7 @@ export default function Home() {
               >
                 <span className="link-u">All services &amp; prices</span>
                 <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/30 transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-cream">
-                  →
+                  <Arrow />
                 </span>
               </Link>
             </Reveal>

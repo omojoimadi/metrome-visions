@@ -726,3 +726,45 @@ html {
     opacity: 1;
   }
 }
+
+/* Booking slate: the clapper arm opens, readies, claps and stays shut */
+.slate-arm {
+  transform: rotate(-4deg);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slate-arm.ready {
+  transform: rotate(-8deg);
+}
+.slate-arm.clap {
+  animation: slate-clap 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.slate-arm.shut {
+  transform: rotate(0deg);
+}
+@keyframes slate-clap {
+  0% {
+    transform: rotate(-8deg);
+  }
+  35% {
+    transform: rotate(-12deg);
+  }
+  55% {
+    transform: rotate(0deg);
+  }
+  65% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+.slate-wrap {
+  animation: fade-up 0.6s var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slate-arm,
+  .slate-arm.clap {
+    animation: none;
+    transition: none;
+  }
+}

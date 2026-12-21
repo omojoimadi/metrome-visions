@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { exifLine, frameNo, type Shot } from "../lib/shots";
 
 import { bebas } from "../fonts";
+import { Close } from "./Icon";
 
 
 type Props = {
@@ -93,7 +94,7 @@ export default function Lightbox({ shots, index, onIndex, onClose, likes, onLike
             aria-label="Close"
             className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-[20px] transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
           >
-            ✕
+            <Close />
           </button>
         </div>
       </div>

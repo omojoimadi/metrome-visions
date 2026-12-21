@@ -4,6 +4,7 @@ import { grotesk } from "../fonts";
 import { services } from "../lib/services";
 import { shots, slugOf } from "../lib/shots";
 import Reveal from "./Reveal";
+import { Arrow } from "./Icon";
 
 /**
  * Scene-list of services (ProArt style): SC number + STBY, a coloured
@@ -86,7 +87,7 @@ export default function ServiceRows({ detailed = false }: { detailed?: boolean }
                     className="group/b flex h-11 items-center gap-2 bg-ink px-5 font-mono text-[11px] uppercase tracking-widest text-cream transition-colors hover:bg-red"
                   >
                     Book {s.key.toLowerCase()}
-                    <span aria-hidden className="transition-transform group-hover/b:translate-x-1">→</span>
+                    <span aria-hidden className="transition-transform group-hover/b:translate-x-1"><Arrow /></span>
                   </Link>
                 </div>
               )}

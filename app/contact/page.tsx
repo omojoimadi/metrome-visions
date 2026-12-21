@@ -66,7 +66,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
             </div>
 
             {/* right: the form */}
-            <div className="story-rise lg:sticky lg:top-[100px] lg:self-start" style={delay(200)}>
+            <div className="story-rise" style={delay(200)}>
               <BookingForm initialService={preset} />
             </div>
           </div>

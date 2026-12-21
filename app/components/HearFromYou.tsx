@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { grotesk, marker } from "../fonts";
 import Reveal from "./Reveal";
+import { Arrow } from "./Icon";
 
 /** Closing call to action on a cream band, with a big round "book" button. */
 export default function HearFromYou() {
@@ -37,7 +38,7 @@ export default function HearFromYou() {
           >
             Book a{" "}
             <br />
-            session →
+            session <Arrow />
           </Link>
         </Reveal>
       </div>

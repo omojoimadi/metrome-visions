@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { bebas, serif } from "../fonts";
+import { Arrow } from "./Icon";
 
 /** Words wrapped in *asterisks* render in the red italic serif. */
 const TEXT =
@@ -31,6 +32,9 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 const REPEL_R = 340; // px: how close the pointer has to be to push a word
 const REPEL_F = 150; // px: max push
+// Phones: words travel far less (no pile-ups on a narrow screen) and a tap pushes them.
+const TOUCH = { spread: 0.22, spin: 0.12, tilt: 0, grow: 0.2, land: 0.6, r: 150, f: 80 };
+const MOUSE = { spread: 1, spin: 1, tilt: 1, grow: 1, land: 0.85, r: REPEL_R, f: REPEL_F };
 
 
 
@@ -48,6 +52,8 @@ export default function About() {
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const touch = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+    const m = touch ? TOUCH : MOUSE;
     const n = words.length;
     const push = words.map(() => ({ x: 0, y: 0, tx: 0, ty: 0 }));
     let centers: { x: number; y: number }[] = [];
@@ -73,7 +79,7 @@ export default function About() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const rect = el.getBoundingClientRect();
-      p = clamp01((vh - rect.top) / (vh * 0.85));
+      p = clamp01((vh - rect.top) / (vh * m.land));
 
       let moving = false;
       for (let i = 0; i < n; i++) {
@@ -90,8 +96,8 @@ export default function About() {
           const dx = centers[i].x - pointer.x;
           const dy = centers[i].y - pointer.y;
           const d = Math.hypot(dx, dy);
-          if (d < REPEL_R && d > 0.01) {
-            const f = (1 - d / REPEL_R) * REPEL_F;
+          if (d < m.r && d > 0.01) {
+            const f = (1 - d / m.r) * m.f;
             q.tx = (dx / d) * f;
             q.ty = (dy / d) * f;
           }
@@ -100,12 +106,12 @@ export default function About() {
         q.y += (q.ty - q.y) * 0.18;
         if (Math.abs(q.tx - q.x) + Math.abs(q.ty - q.y) > 0.2) moving = true;
 
-        const x = s.x * vw * k + q.x;
-        const y = s.y * vh * k + q.y;
+        const x = s.x * vw * k * m.spread + q.x;
+        const y = s.y * vh * k * m.spread + q.y;
         const spin = (q.x - q.y) * 0.25; // a little wobble while pushed
         w.style.transform =
           k > 0.001 || Math.abs(q.x) + Math.abs(q.y) > 0.1
-            ? `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotateX(${(s.rx * k).toFixed(1)}deg) rotateY(${(s.ry * k).toFixed(1)}deg) rotate(${(s.rz * k + spin).toFixed(1)}deg) scale(${(1 + (s.s - 1) * k).toFixed(3)})`
+            ? `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotateX(${(s.rx * k * m.tilt).toFixed(1)}deg) rotateY(${(s.ry * k * m.tilt).toFixed(1)}deg) rotate(${(s.rz * k * m.spin + spin).toFixed(1)}deg) scale(${(1 + (s.s - 1) * k * m.grow).toFixed(3)})`
             : "none";
         w.style.opacity = (0.15 + 0.85 * t).toFixed(3);
         // outlined words fill in as they land
@@ -125,6 +131,14 @@ export default function About() {
     const onLeave = () => {
       pointer = null;
       kick();
+    };
+    // touch has no hover: a tap knocks the nearby words aside, then they settle back
+    let tapTimer = 0;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "touch") return;
+      onMove(e);
+      window.clearTimeout(tapTimer);
+      tapTimer = window.setTimeout(onLeave, 450);
     };
 
     const io = new IntersectionObserver(
@@ -148,7 +162,10 @@ export default function About() {
     window.addEventListener("resize", onResize);
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerleave", onLeave);
+    el.addEventListener("pointerdown", onDown);
     return () => {
+      window.clearTimeout(tapTimer);
+      el.removeEventListener("pointerdown", onDown);
       cancelAnimationFrame(raf);
       io.disconnect();
       window.removeEventListener("scroll", kick);
@@ -187,7 +204,12 @@ export default function About() {
           ))}
         </p>
         <p className="mt-6 font-mono text-[11px] uppercase tracking-widest text-muted">
-          ↖ Try moving through the words
+          <span className="[@media(pointer:coarse)]:hidden">
+            <Arrow dir="up-left" /> Try moving through the words
+          </span>
+          <span className="hidden [@media(pointer:coarse)]:inline">
+            <Arrow dir="up" /> Tap the words
+          </span>
         </p>
 
         {/* hand-off to the About page */}
@@ -202,7 +224,7 @@ export default function About() {
             className="group flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-cream"
           >
             <span className="link-u">More about us</span>
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/40 transition-colors group-hover:border-red group-hover:bg-red">→</span>
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/40 transition-colors group-hover:border-red group-hover:bg-red"><Arrow /></span>
           </Link>
         </div>
       </div>

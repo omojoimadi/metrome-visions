@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { bebas, grotesk, marker } from "../fonts";
 import Clock from "./Clock";
+import { Arrow } from "./Icon";
 
 const INDEX = [
   ["Work", "/work"],
@@ -74,7 +75,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" className="link-u">
-                  Instagram ↗
+                  Instagram <Arrow dir="up-right" />
                 </a>
               </li>
               <li>
@@ -93,7 +94,7 @@ export default function Footer() {
           real moments, beautiful memories
         </span>
         <a href="#top" className="link-u">
-          Back to top ↑
+          Back to top <Arrow dir="up" />
         </a>
       </div>
 

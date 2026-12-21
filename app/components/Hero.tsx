@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { grotesk, marker } from "../fonts";
 import { shots, slugOf } from "../lib/shots";
+import { Arrow } from "./Icon";
 
 const COLS = 9;
 const ROWS = 5;
@@ -282,7 +283,7 @@ export default function Hero() {
           className="fade-up flex items-center gap-2 whitespace-nowrap rounded-full border border-cream/25 bg-ink/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-cream backdrop-blur-sm"
           style={delay(1100)}
         >
-          <span className="drag-nudge">↔</span> Drag the wall
+          <span className="drag-nudge"><Arrow dir="left-right" /></span> Drag the wall
         </span>
       </div>
 
@@ -320,7 +321,7 @@ export default function Hero() {
               transitionTypes={["shutter"]}
               className="flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-red px-6 text-[14px] font-bold text-white transition-colors hover:bg-[#ff2d3b] sm:w-auto"
             >
-              Book a session →
+              Book a session <Arrow />
             </Link>
           </div>
         </div>

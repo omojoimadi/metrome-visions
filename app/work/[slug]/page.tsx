@@ -11,6 +11,7 @@ import { Viewfinder } from "../../components/Portfolio";
 import { grotesk, marker, serif, serifUp } from "../../fonts";
 import { shots, slugOf } from "../../lib/shots";
 import { getStory, storySlugs } from "../../lib/stories";
+import { Arrow } from "../../components/Icon";
 
 export function generateStaticParams() {
   return storySlugs().map((slug) => ({ slug }));
@@ -52,7 +53,7 @@ export default async function StoryPage({ params }: PageProps<"/work/[slug]">) {
           <div className="mx-auto max-w-[1440px]">
             <p className="story-rise flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-ink/60">
               <Link href="/work" transitionTypes={["shutter"]} className="link-u text-ink">
-                ← Work
+                <Arrow dir="left" /> Work
               </Link>
               <span>/ {pad(index + 1)}</span>
               <span className="h-1.5 w-1.5 rounded-full bg-red" />
@@ -140,11 +141,11 @@ export default async function StoryPage({ params }: PageProps<"/work/[slug]">) {
         <nav aria-label="More stories" className="px-5 pb-6 md:px-10">
           <div className="mx-auto flex max-w-[1440px] items-center justify-between border-t border-ink/15 pt-4 font-mono text-[10px] uppercase tracking-widest text-ink/60">
             <Link href={`/work/${slugOf(prev)}`} transitionTypes={["shutter"]} className="link-u">
-              ← {prev.title}
+              <Arrow dir="left" /> {prev.title}
             </Link>
             <span className={`${marker.className} hidden text-[14px] normal-case tracking-normal md:block`}>keep going</span>
             <Link href="/work" transitionTypes={["shutter"]} className="link-u">
-              All work ↗
+              All work <Arrow dir="up-right" />
             </Link>
           </div>
         </nav>
